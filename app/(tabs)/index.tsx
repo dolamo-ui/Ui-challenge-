@@ -1,9 +1,9 @@
 // /screens/ChatsScreen.tsx
 import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
-import Header from '@/components/Header';
-import RecentChats from '@/components/RecentChats';
-import Group from '@/components/Group';
+import Header from '../../components/Header';
+import RecentChats from '../../components/RecentChats';
+import Group from '../../components/Group';
 
 export default function ChatsScreen() {
   return (

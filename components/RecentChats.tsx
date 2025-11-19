@@ -1,4 +1,3 @@
-
 import React from 'react';
 import {
   View,
@@ -7,6 +6,8 @@ import {
   StyleSheet,
   ScrollView,
   ImageSourcePropType,
+  TouchableOpacity,
+  Alert,
 } from 'react-native';
 
 interface Chat {
@@ -19,7 +20,6 @@ interface Chat {
   typing?: boolean;
   active?: boolean;
 }
-
 
 const chats: Chat[] = [
   {
@@ -67,9 +67,15 @@ const RecentChats: React.FC = () => {
           showsVerticalScrollIndicator={false}
         >
           {chats.map(chat => (
-            <View key={chat.id} style={styles.chatRow}>
+            <TouchableOpacity
+              key={chat.id}
+              style={styles.chatRow}
+              activeOpacity={0.75}
+              onPress={() => Alert.alert(`Opening chat with ${chat.name}`)}
+            >
               <View style={styles.avatarWrapper}>
                 <Image source={chat.avatar} style={styles.avatar} />
+
                 {chat.active && <View style={styles.activeDot} />}
               </View>
 
@@ -90,19 +96,22 @@ const RecentChats: React.FC = () => {
 
               <View style={styles.chatMeta}>
                 <Text style={styles.time}>{chat.time}</Text>
+
                 {chat.count ? (
                   <View style={styles.countContainer}>
                     <Text style={styles.countText}>{chat.count}</Text>
                   </View>
                 ) : null}
               </View>
-            </View>
+            </TouchableOpacity>
           ))}
         </ScrollView>
       </View>
     </View>
   );
 };
+
+export default RecentChats;
 
 const styles = StyleSheet.create({
   outerWrapper: {
@@ -119,7 +128,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontWeight: '600',
-    marginBottom: 8,
+    marginBottom: 15,
     fontSize: 14,
     color: '#777',
     marginLeft: 4,
@@ -130,7 +139,7 @@ const styles = StyleSheet.create({
   chatRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: 25,
     paddingHorizontal: 4,
   },
   avatarWrapper: {
@@ -189,5 +198,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-
-export default RecentChats;

@@ -1,6 +1,13 @@
-
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Image } from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  ScrollView,
+  Image,
+  Alert,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 interface HeaderProps {
@@ -11,7 +18,7 @@ interface HeaderProps {
 interface User {
   id: string;
   name: string;
-  avatar: any; 
+  avatar: any;
   isActive?: boolean;
 }
 
@@ -25,27 +32,41 @@ const users: User[] = [
 const Header: React.FC<HeaderProps> = ({ title, notifications = 0 }) => {
   return (
     <View style={styles.container}>
-      {/* Header row */}
+
+      {/* Top Header */}
       <View style={styles.topHeaderRow}>
-        <TouchableOpacity style={styles.iconCircle} activeOpacity={0.8}>
+
+        {/* Back Button */}
+        <TouchableOpacity
+          style={styles.iconCircle}
+          activeOpacity={0.7}
+          onPress={() => Alert.alert('Back pressed')}
+        >
           <Ionicons name="chevron-back" size={22} color="#222" />
         </TouchableOpacity>
 
+        {/* Title */}
         <Text style={styles.title}>{title}</Text>
 
-        <View style={styles.profileWrapper}>
+        {/* Profile Button */}
+        <TouchableOpacity
+          style={styles.profileWrapper}
+          activeOpacity={0.7}
+          onPress={() => Alert.alert('Profile clicked')}
+        >
           <View style={styles.profileCircle}>
             <Ionicons name="person-outline" size={22} color="#222" />
           </View>
-          {notifications ? (
+
+          {notifications > 0 && (
             <View style={styles.notificationBubble}>
               <Text style={styles.notificationText}>{notifications}</Text>
             </View>
-          ) : null}
-        </View>
+          )}
+        </TouchableOpacity>
       </View>
 
-      
+      {/* Users Row */}
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -53,15 +74,24 @@ const Header: React.FC<HeaderProps> = ({ title, notifications = 0 }) => {
         contentContainerStyle={styles.topRowContent}
       >
         {users.map((user) => (
-          <View key={user.id} style={styles.userContainer}>
+          <TouchableOpacity
+            key={user.id}
+            style={styles.userContainer}
+            activeOpacity={0.8}
+            onPress={() => Alert.alert(`${user.name} clicked`)}
+          >
             <View style={styles.userCircle}>
               <Image source={user.avatar} style={styles.userImage} />
+
+              {/* Active Indicator */}
               {user.isActive && <View style={styles.activeDot} />}
+
               <Text style={styles.userNameInside}>{user.name}</Text>
             </View>
-          </View>
+          </TouchableOpacity>
         ))}
       </ScrollView>
+
     </View>
   );
 };
@@ -79,11 +109,13 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 32,
     borderBottomRightRadius: 32,
   },
+
   topHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
+
   iconCircle: {
     width: 42,
     height: 42,
@@ -92,6 +124,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+
   title: {
     flex: 1,
     textAlign: 'center',
@@ -99,11 +132,13 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#222',
   },
+
   profileWrapper: {
     width: 42,
     height: 42,
     position: 'relative',
   },
+
   profileCircle: {
     width: 42,
     height: 42,
@@ -112,6 +147,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+
   notificationBubble: {
     position: 'absolute',
     top: -4,
@@ -124,35 +160,43 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     elevation: 2,
   },
+
   notificationText: {
     fontSize: 12,
     fontWeight: '700',
     color: '#000',
   },
+
   topRow: {
     marginTop: 12,
   },
+
   topRowContent: {
     paddingVertical: 6,
     paddingHorizontal: 4,
   },
+
   userContainer: {
-    marginRight: 4,
+    marginRight: 10,
   },
+
   userCircle: {
     width: 87,
     height: 87,
-    borderRadius: 19,
+    borderRadius: 22,
     backgroundColor: '#fff',
     justifyContent: 'flex-start',
     alignItems: 'center',
-    paddingTop: 5,
+    paddingTop: 6,
+    position: 'relative',
   },
+
   userImage: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
+    width: 52,
+    height: 52,
+    borderRadius: 26,
   },
+
   userNameInside: {
     marginTop: 6,
     fontSize: 14,
@@ -160,10 +204,11 @@ const styles = StyleSheet.create({
     color: '#333',
     textAlign: 'center',
   },
+
   activeDot: {
     position: 'absolute',
-    top: 4,
-    right: 4,
+    top: 5,
+    right: 5,
     width: 12,
     height: 12,
     borderRadius: 6,
