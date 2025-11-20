@@ -13,8 +13,18 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 2. Start the app
 
    ```bash
-   npx expo start
+   npx expo start or npm start
    ```
+
+## 📱 Download the App
+Click below to download the latest APK:
+
+👉 YOUR_GOOGLE_DRIVE_LINK_HERE= https://drive.google.com/file/d/1-tfBsRgHMFRIkfmDU7Pr4XHM_220DUGT/view?usp=drivesdk
+
+
+
+
+
 
 In the output, you'll find options to open the app in a
 
